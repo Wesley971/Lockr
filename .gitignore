@@ -1,0 +1,28 @@
+# Variables d'environnement — ne jamais commiter
+.env
+.env.local
+.env.*.local
+
+# Dependencies
+node_modules/
+front/node_modules/
+back/node_modules/
+
+# Build outputs
+front/dist/
+back/dist/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Docker
+docker-compose.override.yml

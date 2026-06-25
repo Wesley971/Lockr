@@ -1,0 +1,120 @@
+@import "tailwindcss";
+@plugin "daisyui";
+
+:root {
+    font-family: 'Manrope', system-ui, Avenir, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+    font-weight: 400;
+
+    color-scheme: dark;
+    color: rgba(255, 255, 255, 0.87);
+    background-color: #05070A;
+
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    --surface-base: #05070A;
+    --surface-primary: #080B10;
+    --surface-panel: #0C0F14;
+    --surface-card: #0E1218;
+    --surface-footer: #020617;
+}
+
+@theme {
+    --color-dark-card: #080d14;
+
+    --color-surface-base: #05070A;
+    --color-surface-primary: #080B10;
+    --color-surface-panel: #0C0F14;
+    --color-surface-card: #0E1218;
+    --color-surface-footer: #020617;
+
+    --color-aurora: #5BE6F0;
+
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-sans: 'Manrope', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+}
+
+* {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='19'%3E%3Cpath d='M1.5 1.5l10 6.5-4.5.8-1.8 8.2z' fill='rgba(8%2C11%2C16%2C.92)' stroke='rgba(91%2C230%2C240%2C.5)' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E") 0 0, auto;
+}
+
+a, button, [role="button"], select, summary,
+input[type="checkbox"], input[type="radio"],
+input[type="range"], input[type="file"],
+input[type="submit"], input[type="reset"],
+label[for],
+[class*="cursor-pointer"] {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='5' stroke='%235BE6F0' stroke-width='1.5' fill='%235BE6F010'/%3E%3Ccircle cx='8' cy='8' r='2' fill='%235BE6F0'/%3E%3C/svg%3E") 8 8, pointer;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="submit"]):not([type="reset"]):not([type="button"]),
+textarea {
+    cursor: text;
+}
+
+.btn {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='5' stroke='%235BE6F0' stroke-width='1.5' fill='%235BE6F010'/%3E%3Ccircle cx='8' cy='8' r='2' fill='%235BE6F0'/%3E%3C/svg%3E") 8 8, pointer !important;
+}
+
+.btn:disabled,
+.btn[disabled] {
+    cursor: not-allowed !important;
+}
+
+a *,
+button *,
+[role="button"] *,
+nav a *,
+nav button *,
+.btn * {
+    cursor: inherit !important;
+}
+
+::selection {
+    background: rgba(91, 230, 240, 0.25);
+}
+
+dialog[open] {
+    animation: dialog-in 200ms ease-out forwards;
+}
+
+dialog[open]::backdrop {
+    animation: backdrop-in 200ms ease-out forwards;
+}
+
+@keyframes dialog-in {
+    from {
+        opacity: 0;
+        transform: scale(0.96) translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes backdrop-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes lockrPulse {
+    0%, 100% { opacity: 0.55; }
+    50% { opacity: 1; }
+}
+
+.nav-active-glow {
+    box-shadow: inset 2px 0 12px rgba(91, 230, 240, 0.12);
+}
+
+.aurora-card-glow {
+    box-shadow: 0 0 40px rgba(91, 230, 240, 0.05), 0 0 80px rgba(91, 230, 240, 0.02);
+}
+
+.aurora-panel-glow {
+    box-shadow: 0 0 60px rgba(91, 230, 240, 0.06);
+}
