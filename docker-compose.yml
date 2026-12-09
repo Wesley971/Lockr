@@ -1,6 +1,9 @@
 services:
   front:
-    build: ./front
+    build:
+      context: ./front
+      args:
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:3000}
     restart: unless-stopped
     ports:
       - "80:80"

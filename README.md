@@ -7,7 +7,7 @@ Coffre-fort numérique full-stack en TypeScript : chaque utilisateur stocke, cla
 ## L'application
 
 - Comptes avec authentification JWT (access token court + refresh token en cookie HttpOnly).
-- Documents : upload avec validation, aperçu, téléchargement en streaming, renommage, types personnalisés.
+- Documents (PDF, DOCX, images, MP3, MP4) : upload avec validation, aperçu, téléchargement en streaming, renommage, types personnalisés.
 - Groupes publics ou privés avec rôles (créateur, modérateur, membre) et partage de documents avec date d'expiration.
 - Notifications, journal d'activité et tableau de bord avec statistiques.
 
@@ -46,6 +46,13 @@ npm install
 npm run dev                     # http://localhost:5173
 ```
 
+Ou tout d'un coup avec Docker (front, API, MySQL, phpMyAdmin) :
+
+```bash
+cp .env.example .env
+docker compose up --build       # front sur http://localhost, API sur http://localhost:3000
+```
+
 ---
 
-Wesley Abdoul, développeur full stack TypeScript · [LinkedIn](https://www.linkedin.com/in/wesley-abdoul-ab2b36313) · [Portfolio](https://wesley971.github.io/Portfolio-Gold/)
+Wesley Abdoul, développeur full stack TypeScript · [LinkedIn](https://www.linkedin.com/in/wesley-abdoul-ab2b36313) · [Portfolio](https://wesley971.github.io/Portfolio/)

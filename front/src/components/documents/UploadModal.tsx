@@ -1,12 +1,8 @@
 ﻿import { useRef, useState } from "react";
 import { FileUp, Upload, X } from "lucide-react";
 
-const ACCEPTED_EXTENSIONS = [
-    "pdf", "doc", "docx", "ppt", "pptx", "xls", "xlsx", "txt", "csv",
-    "png", "jpg", "jpeg", "webp", "gif", "svg",
-    "mp3", "wav", "aac", "m4a", "mp4", "mov",
-    "zip", "rar",
-];
+// Must match the extentionEnum of the Prisma schema (back/prisma/schema.prisma)
+const ACCEPTED_EXTENSIONS = ["pdf", "docx", "png", "jpg", "jpeg", "webp", "mp3", "mp4"];
 
 const MAX_SIZE_MB = 20;
 
@@ -44,7 +40,7 @@ export function UploadModal({ isOpen, onClose, onUpload }: UploadModalProps) {
         const ext = file.name.split(".").pop()?.toLowerCase() ?? "";
 
         if (!ACCEPTED_EXTENSIONS.includes(ext)) {
-            setError("Format non accepté. Formats autorisés : PDF, DOCX, PPTX, XLSX, TXT, CSV, PNG, JPG, WEBP, GIF, MP3, WAV, MP4, ZIP...");
+            setError("Format non accepté. Formats autorisés : PDF, DOCX, PNG, JPG, WEBP, MP3, MP4.");
             setSelectedFile(null);
             return;
         }
@@ -135,7 +131,7 @@ export function UploadModal({ isOpen, onClose, onUpload }: UploadModalProps) {
                     ref={fileInputRef}
                     type="file"
                     className="hidden"
-                    accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.csv,.png,.jpg,.jpeg,.webp,.gif,.svg,.mp3,.wav,.aac,.m4a,.mp4,.mov,.zip,.rar"
+                    accept={ACCEPTED_EXTENSIONS.map((ext) => `.${ext}`).join(",")}
                     onChange={(e) =>
                         handleFileSelection(e.target.files?.[0] ?? null)
                     }

@@ -8,6 +8,10 @@ RUN npm ci
 
 COPY . .
 
+# Vite inlines VITE_* variables at build time: the API URL must be known here
+ARG VITE_API_URL=http://localhost:3000
+ENV VITE_API_URL=$VITE_API_URL
+
 RUN npm run build
 
 
