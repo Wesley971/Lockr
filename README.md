@@ -30,17 +30,33 @@ Coffre-fort numérique full-stack en TypeScript : chaque utilisateur stocke, cla
 
 ## Lancer en local
 
-Prérequis : Node.js 22+ et une base MySQL 8.
+Prérequis : Node.js 22.12+ et Docker (pour MySQL).
 
 ```bash
-cp .env.example .env            # puis renseigner les valeurs
+cp .env.example .env
+docker compose up -d mysql      # MySQL sur localhost:3307, attendre l'état « healthy » (docker compose ps)
+cp .env.example back/.env       # puis adapter les deux lignes ci-dessous
+```
 
+Dans `back/.env`, l'API tourne hors de Docker, donc deux valeurs changent :
+
+```bash
+DATABASE_URL=mysql://lockr_user:change_me_in_prod@localhost:3307/lockdata?allowPublicKeyRetrieval=true
+FRONTEND_URL=http://localhost:5173
+```
+
+```bash
 cd back
 npm install
-npx prisma migrate deploy
+npx prisma generate
+node --env-file=.env node_modules/prisma/build/index.js migrate deploy
 npm run start:dev               # API sur http://localhost:3000
+```
 
-cd ../front
+Dans un second terminal, depuis la racine :
+
+```bash
+cd front
 echo "VITE_API_URL=http://localhost:3000" > .env
 npm install
 npm run dev                     # http://localhost:5173
@@ -55,6 +71,6 @@ docker compose up --build       # front sur http://localhost, API sur http://loc
 
 ---
 
-Wesley Abdoul, développeur full stack TypeScript · [LinkedIn](https://www.linkedin.com/in/wesley-abdoul-ab2b36313) · [Portfolio](https://wesley971.github.io/Portfolio/)
+Wesley Abdoul, développeur full stack TypeScript · [LinkedIn](https://www.linkedin.com/in/wesley-abdoul/) · [Portfolio](https://wesley971.github.io/Portfolio/)
 
 © 2026 Wesley Abdoul et les co-auteurs du projet. Tous droits réservés. Code visible à titre de démonstration, réutilisation interdite sans l'accord écrit des auteurs.
