@@ -56,3 +56,5 @@ docker compose up --build       # front sur http://localhost, API sur http://loc
 ---
 
 Wesley Abdoul, développeur full stack TypeScript · [LinkedIn](https://www.linkedin.com/in/wesley-abdoul-ab2b36313) · [Portfolio](https://wesley971.github.io/Portfolio/)
+
+© 2026 Wesley Abdoul et les co-auteurs du projet. Tous droits réservés. Code visible à titre de démonstration, réutilisation interdite sans l'accord écrit des auteurs.
